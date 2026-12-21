@@ -10,7 +10,11 @@
     <link rel="stylesheet" href="style.css">
 
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head>
 
 <body>
@@ -18,15 +22,12 @@
     <div id="snow-container"></div>
 
     <!-- CHRISTMAS LIGHTS -->
-
     <div class="lights">
         ✨ 🔴 🟢 ✨ 🔴 🟢 ✨ 🔴 🟢 ✨
     </div>
 
     <!-- NAVIGATION -->
-
     <header>
-
         <div class="logo">THE CHRISTMAS CORNER 🎄</div>
 
         <nav>
@@ -35,11 +36,9 @@
             <a href="#mailbox">Mailbox</a>
             <a href="#wall">Christmas Wall</a>
         </nav>
-
     </header>
 
     <!-- HERO SECTION -->
-
     <section id="home" class="hero">
 
         <p class="eyebrow">✧ THE MOST WONDERFUL TIME OF THE YEAR ✧</p>
@@ -69,7 +68,6 @@
     </section>
 
     <!-- ABOUT -->
-
     <section id="about" class="about">
 
         <span class="section-tag">A LITTLE SOMETHING SPECIAL</span>
@@ -94,7 +92,6 @@
     </section>
 
     <!-- MAGICAL MAILBOX -->
-
     <section id="mailbox" class="mailbox-section">
 
         <span class="section-tag">YOUR WORDS ARE WELCOME</span>
@@ -103,8 +100,11 @@
 
         <p>There's a little mailbox waiting for your message.</p>
 
-        <button id="mailboxButton" class="mailbox-button"
-                aria-label="Open Christmas mailbox">
+        <button
+            id="mailboxButton"
+            class="mailbox-button"
+            type="button"
+            aria-label="Open Christmas mailbox">
 
             <div class="mailbox-icon">📬</div>
 
@@ -126,16 +126,18 @@
                     placeholder="Your name (optional)"
                     maxlength="50"
                 >
-                   <input
-        type="email"
-        id="visitorEmail"
-        placeholder="Your email address (optional)"
-    >
+
+                <input
+                    type="email"
+                    id="visitorEmail"
+                    placeholder="Your email address (optional)"
+                    maxlength="254"
+                >
 
                 <textarea
                     id="visitorMessage"
                     placeholder="Write your heart out..."
-                    maxlength="1500"
+                    maxlength="500"
                     required
                 ></textarea>
 
@@ -155,20 +157,19 @@
 
                 </select>
 
-                <button type="submit">
+                <button type="submit" id="sendButton">
                     SEND MY MESSAGE ❤️
                 </button>
 
             </form>
 
-            <p id="confirmation"></p>
+            <p id="confirmation" aria-live="polite"></p>
 
         </div>
 
     </section>
 
     <!-- CHRISTMAS GIFT BOXES -->
-
     <section class="gifts">
 
         <span class="section-tag">A LITTLE CHRISTMAS SURPRISE</span>
@@ -194,7 +195,6 @@
     </section>
 
     <!-- CHRISTMAS COUNTDOWN -->
-
     <section class="countdown">
 
         <h2>Counting Down to Christmas 🎄</h2>
@@ -226,7 +226,6 @@
     </section>
 
     <!-- PUBLIC CHRISTMAS WALL -->
-
     <section id="wall" class="wall">
 
         <span class="section-tag">WORDS FROM THE HEART</span>
@@ -249,7 +248,6 @@
     </section>
 
     <!-- FOOTER -->
-
     <footer>
 
         <h2>The Christmas Corner ❤️</h2>
@@ -262,192 +260,333 @@
 
     </footer>
 
-<section id="stellmoora">
-    <div class="chat-header">
-        <h2>✨ Meet Stellmoora</h2>
-        <p>Your little Christmas companion 🎄</p>
-    </div>
+    <!-- STELLMOORA CHAT -->
+    <section id="stellmoora">
 
-    <div id="chatMessages">
-        <div class="bot-message">
-            Hi! I'm Stellmoora. Welcome to The Christmas Corner! ❤️
-            How can I make your Christmas more magical?
+        <div class="chat-header">
+            <h2>✨ Meet Stellmoora</h2>
+            <p>Your little Christmas companion 🎄</p>
         </div>
-    </div>
 
-    <form id="chatForm">
-        <input
-            type="text"
-            id="chatInput"
-            placeholder="Talk to Stellmoora..."
-            required
-        >
-        <button type="submit">Send ✨</button>
-    </form>
-</section>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script>
+        <div id="chatMessages">
+            <div class="bot-message">
+                Hi! I'm Stellmoora. Welcome to The Christmas Corner! ❤️
+                How can I make your Christmas more magical?
+            </div>
+        </div>
 
-// OPEN MAILBOX
-// FIREBASE CONFIGURATION
-const firebaseConfig = {
-    apiKey: "AIzaSyCv6_oz2u31JvvmfbGy3DRdr71uafqRDDo",
-    authDomain: "christmas-corner.firebaseapp.com",
-    projectId: "christmas-corner",
-    storageBucket: "christmas-corner.firebasestorage.app",
-    messagingSenderId: "753188602937",
-    appId: "1:753188602937:web:0f064ff102d1c8d5eef9e8"
-};
+        <form id="chatForm">
 
-// CONNECT TO FIREBASE
-firebase.initializeApp(firebaseConfig);
+            <input
+                type="text"
+                id="chatInput"
+                placeholder="Talk to Stellmoora..."
+                required
+            >
 
-const db = firebase.firestore();
-// INITIALIZE EMAILJS
-emailjs.init({
-    publicKey: "Cj0E-4VWRQVkKCJeK"
-});
-// DISPLAY APPROVED CHRISTMAS MESSAGES
-const publicMessages = document.getElementById("publicMessages");
+            <button type="submit">Send ✨</button>
 
-db.collection("approvedMessages").onSnapshot(function(snapshot) {
+        </form>
 
-    publicMessages.innerHTML = "";
-
-    if (snapshot.empty) {
-        publicMessages.innerHTML =
-            '<p class="empty-message">Waiting for beautiful messages... ❤️</p>';
-        return;
-    }
-
-    snapshot.forEach(function(doc) {
-
-        const data = doc.data();
-
-        const card = document.createElement("div");
-        card.className = "message-card";
-
-        const visitorName = document.createElement("h3");
-        visitorName.textContent = data.name || "Anonymous";
-
-        const visitorMessage = document.createElement("p");
-        visitorMessage.textContent = data.message || "";
-
-        card.appendChild(visitorName);
-        card.appendChild(visitorMessage);
-
-        publicMessages.appendChild(card);
-
-    });
-
-}, function(error) {
-    console.error("Christmas Wall Error:", error);
-});
-document.getElementById("mailboxButton").addEventListener("click", function() {
-    const form = document.getElementById("mailFormContainer");
-
-    form.style.display = "block";
-
-    form.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
-});
+    </section>
 
 
-// INITIALIZE EMAILJS
-emailjs.init({
-    publicKey: "Cj0E-4VWRQVkKCJeK"
-});
+    <!-- FIREBASE AND EMAILJS -->
+    <script>
+
+        // FIREBASE CONFIGURATION
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCv6_oz2u31JvvmfbGy3DRdr71uafqRDDo",
+            authDomain: "christmas-corner.firebaseapp.com",
+            projectId: "christmas-corner",
+            storageBucket: "christmas-corner.firebasestorage.app",
+            messagingSenderId: "753188602937",
+            appId: "1:753188602937:web:0f064ff102d1c8d5eef9e8"
+        };
+
+        // CONNECT TO FIREBASE
+
+        firebase.initializeApp(firebaseConfig);
+
+        const db = firebase.firestore();
 
 
-// SEND MESSAGE
-document.getElementById("messageForm").addEventListener("submit", async function(event) {
+        // INITIALIZE EMAILJS
 
-    event.preventDefault();
+        emailjs.init({
+            publicKey: "Cj0E-4VWRQVkKCJeK"
+        });
 
-    const confirmation = document.getElementById("confirmation");
 
-    const name = document.getElementById("visitorName").value.trim() || "Anonymous";
-    const message = document.getElementById("visitorMessage").value.trim();
-    const email = document.getElementById("visitorEmail").value.trim();
-    const messageType = document.getElementById("messageType").value;
+        // DISPLAY APPROVED CHRISTMAS MESSAGES
 
-    if (name.length > 50 || message.length > 500 || message.length === 0) {
-        confirmation.textContent = "Please check your name and message length.";
-        return;
-    }
+        const publicMessages = document.getElementById("publicMessages");
 
-    const templateParams = {
-        name: name,
-        message: message,
-        message_type: messageType
-    };
+        db.collection("approvedMessages").onSnapshot(function(snapshot) {
 
-    confirmation.textContent = "Sending your Christmas message... 🎄";
+            publicMessages.innerHTML = "";
 
-    try {
+            if (snapshot.empty) {
 
-        // SAVE PUBLIC MESSAGES FOR APPROVAL
-        if (messageType === "public") {
+                publicMessages.innerHTML =
+                    '<p class="empty-message">Waiting for beautiful messages... ❤️</p>';
 
-            await db.collection("pendingMessages").add({
-                name: name,
-                message: message,
-                createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-                status: "pending"
-            });
-            await db.collection("pendingMessages").add({
-    name: name,
-    message: message,
-    email: email,
-    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-    status: "pending"
-});
-
-        }
-
-        // SEND EMAIL NOTIFICATION
-        try {
-
-            await emailjs.send(
-                "service_y1qfs9h",
-                "template_7q951zk",
-                templateParams
-            );
-
-        } catch (emailError) {
-
-            console.error("EmailJS Error:", emailError);
-
-            if (messageType === "public") {
-                confirmation.textContent = "Your message is saved for review, but the email notification failed.";
-                document.getElementById("messageForm").reset();
-            } else {
-                confirmation.textContent = "Message not sent. Please try again.";
+                return;
             }
 
-            return;
+            snapshot.forEach(function(doc) {
+
+                const data = doc.data();
+
+                const card = document.createElement("div");
+                card.className = "message-card";
+
+                const visitorName = document.createElement("h3");
+                visitorName.textContent = data.name || "Anonymous";
+
+                const visitorMessage = document.createElement("p");
+                visitorMessage.textContent = data.message || "";
+
+                card.appendChild(visitorName);
+                card.appendChild(visitorMessage);
+
+                publicMessages.appendChild(card);
+
+            });
+
+        }, function(error) {
+
+            console.error("Christmas Wall Error:", error);
+
+        });
+
+
+        // OPEN MAILBOX
+
+        document.getElementById("mailboxButton").addEventListener("click", function() {
+
+            const form = document.getElementById("mailFormContainer");
+
+            form.style.display = "block";
+
+            form.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        });
+
+
+        // SEND MESSAGE
+
+        document.getElementById("messageForm").addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const form = this;
+
+            const confirmation = document.getElementById("confirmation");
+            const sendButton = document.getElementById("sendButton");
+
+            const name = document.getElementById("visitorName").value.trim() || "Anonymous";
+
+            const message = document.getElementById("visitorMessage").value.trim();
+
+            const email = document.getElementById("visitorEmail").value.trim();
+
+            const messageType = document.getElementById("messageType").value;
+
+
+            // VALIDATION
+
+            if (name.length > 50 || message.length === 0 || message.length > 500) {
+
+                confirmation.textContent =
+                    "Please check your name and message length.";
+
+                return;
+
+            }
+
+            if (sendButton.disabled) return;
+
+            sendButton.disabled = true;
+
+            sendButton.textContent = "SENDING... 🎄";
+
+            confirmation.textContent = "Sending your Christmas message... ❤️";
+
+
+            try {
+
+                // SAVE PUBLIC MESSAGE ONCE
+
+                if (messageType === "public") {
+
+                    const messageData = {
+                        name: name,
+                        message: message,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        status: "pending"
+                    };
+
+                    if (email !== "") {
+                        messageData.email = email;
+                    }
+
+                    await db.collection("pendingMessages").add(messageData);
+
+                }
+
+
+                // SEND EMAIL NOTIFICATION
+
+                try {
+
+                    await emailjs.send(
+                        "service_y1qfs9h",
+                        "template_7q951zk",
+                        {
+                            name: name,
+                            message: message,
+                            message_type: messageType
+                        }
+                    );
+
+                } catch (emailError) {
+
+                    console.error("EmailJS Error:", emailError);
+
+                    if (messageType === "public") {
+
+                        confirmation.textContent =
+                            "Your message is saved for review, but the email notification failed.";
+
+                        form.reset();
+
+                    } else {
+
+                        confirmation.textContent =
+                            "Your private message could not be sent. Please try again.";
+
+                    }
+
+                    return;
+
+                }
+
+
+                // SUCCESS MESSAGES
+
+                if (messageType === "public") {
+
+                    confirmation.textContent =
+                        "Your message has been submitted for approval! ❤️";
+
+                } else {
+
+                    confirmation.textContent =
+                        "Your private message has been sent successfully! ❤️";
+
+                }
+
+                form.reset();
+
+
+            } catch (error) {
+
+                console.error("Message Submission Error:", error);
+
+                confirmation.textContent =
+                    "Something went wrong while saving your message. Please try again.";
+
+            } finally {
+
+                sendButton.disabled = false;
+
+                sendButton.textContent = "SEND MY MESSAGE ❤️";
+
+            }
+
+        });
+
+
+        // CHRISTMAS COUNTDOWN
+
+        function updateCountdown() {
+
+            const now = new Date();
+
+            let christmas = new Date(
+                now.getFullYear(),
+                11,
+                25,
+                0,
+                0,
+                0
+            );
+
+            if (now > christmas) {
+
+                christmas = new Date(
+                    now.getFullYear() + 1,
+                    11,
+                    25,
+                    0,
+                    0,
+                    0
+                );
+
+            }
+
+            const difference = christmas - now;
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+
+            const hours = Math.floor(
+                (difference / (1000 * 60 * 60)) % 24
+            );
+
+            const minutes = Math.floor(
+                (difference / (1000 * 60)) % 60
+            );
+
+            const seconds = Math.floor(
+                (difference / 1000) % 60
+            );
+
+
+            document.getElementById("days").textContent =
+                String(days).padStart(2, "0");
+
+            document.getElementById("hours").textContent =
+                String(hours).padStart(2, "0");
+
+            document.getElementById("minutes").textContent =
+                String(minutes).padStart(2, "0");
+
+            document.getElementById("seconds").textContent =
+                String(seconds).padStart(2, "0");
+
         }
 
-        if (messageType === "public") {
-            confirmation.textContent = "Your message has been submitted for approval! ❤️";
-        } else {
-            confirmation.textContent = "Your private message has been sent successfully! ❤️";
-        }
+        updateCountdown();
 
-        document.getElementById("messageForm").reset();
+        setInterval(updateCountdown, 1000);
 
-    } catch (error) {
 
-        console.error("Firebase Error:", error);
+        // PREVENT CHAT FORM FROM RELOADING THE PAGE
 
-        confirmation.textContent = "Something went wrong. Please try again.";
+        document.getElementById("chatForm").addEventListener("submit", function(event) {
 
-    }
+            event.preventDefault();
 
-});
-</script>
+        });
+
+    </script>
+    <script src="script.js"></script>
+
 </body>
 </html>
+    
