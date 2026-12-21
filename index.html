@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Christmas Corner 🎄</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+
+<body>
+
+    <div id="snow-container"></div>
+
+    <!-- CHRISTMAS LIGHTS -->
+
+    <div class="lights">
+        ✨ 🔴 🟢 ✨ 🔴 🟢 ✨ 🔴 🟢 ✨
+    </div>
+
+    <!-- NAVIGATION -->
+
+    <header>
+
+        <div class="logo">THE CHRISTMAS CORNER 🎄</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">Our Corner</a>
+            <a href="#mailbox">Mailbox</a>
+            <a href="#wall">Christmas Wall</a>
+        </nav>
+
+    </header>
+
+    <!-- HERO SECTION -->
+
+    <section id="home" class="hero">
+
+        <p class="eyebrow">✧ THE MOST WONDERFUL TIME OF THE YEAR ✧</p>
+
+        <h1>
+            Welcome to<br>
+            <span>The Christmas Corner</span>
+        </h1>
+
+        <p class="intro">
+            A little place for beautiful thoughts,
+            unexpected surprises, laughter and memories.
+        </p>
+
+        <p class="heart-text">
+            Because sometimes, the best gifts are words from the heart. ❤️
+        </p>
+
+        <a href="#mailbox" class="button">
+            Send a Little Love 💌
+        </a>
+
+        <div class="hero-decor">
+            🎄 ❄️ 🎁 🦌 🎅
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section id="about" class="about">
+
+        <span class="section-tag">A LITTLE SOMETHING SPECIAL</span>
+
+        <h2>More Than Just Christmas</h2>
+
+        <p>
+            Christmas is about more than presents, decorations
+            and beautiful lights.
+
+            It is about friendship, kindness, laughter,
+            forgiveness and the people who make our lives special.
+        </p>
+
+        <p>
+            This little corner was created for you to express yourself,
+            share your thoughts and leave a little piece of happiness.
+        </p>
+
+        <h3>So, don't be shy. Your words matter. ❤️</h3>
+
+    </section>
+
+    <!-- MAGICAL MAILBOX -->
+
+    <section id="mailbox" class="mailbox-section">
+
+        <span class="section-tag">YOUR WORDS ARE WELCOME</span>
+
+        <h2>A Letter From You? 💌</h2>
+
+        <p>There's a little mailbox waiting for your message.</p>
+
+        <button id="mailboxButton" class="mailbox-button"
+                aria-label="Open Christmas mailbox">
+
+            <div class="mailbox-icon">📬</div>
+
+            <span>CLICK TO OPEN</span>
+
+        </button>
+
+        <div id="mailFormContainer" class="form-container">
+
+            <h3>Dear Christmas Friend, ❤️</h3>
+
+            <p>What would you like to share?</p>
+
+            <form id="messageForm">
+
+                <input
+                    type="text"
+                    id="visitorName"
+                    placeholder="Your name (optional)"
+                    maxlength="50"
+                >
+                   <input
+        type="email"
+        id="visitorEmail"
+        placeholder="Your email address (optional)"
+    >
+
+                <textarea
+                    id="visitorMessage"
+                    placeholder="Write your heart out..."
+                    maxlength="1500"
+                    required
+                ></textarea>
+
+                <label for="messageType">
+                    Choose where your message goes:
+                </label>
+
+                <select id="messageType">
+
+                    <option value="private">
+                        💌 Private message to Stella
+                    </option>
+
+                    <option value="public">
+                        🎄 Share on the Christmas Wall
+                    </option>
+
+                </select>
+
+                <button type="submit">
+                    SEND MY MESSAGE ❤️
+                </button>
+
+            </form>
+
+            <p id="confirmation"></p>
+
+        </div>
+
+    </section>
+
+    <!-- CHRISTMAS GIFT BOXES -->
+
+    <section class="gifts">
+
+        <span class="section-tag">A LITTLE CHRISTMAS SURPRISE</span>
+
+        <h2>Pick Your Christmas Gift 🎁</h2>
+
+        <p>Every gift has a little surprise waiting inside.</p>
+
+        <div class="gift-container">
+
+            <button class="gift" data-gift="0">🎁</button>
+
+            <button class="gift" data-gift="1">🎀</button>
+
+            <button class="gift" data-gift="2">🎄</button>
+
+        </div>
+
+        <p id="giftMessage">
+            Choose a gift to reveal your surprise!
+        </p>
+
+    </section>
+
+    <!-- CHRISTMAS COUNTDOWN -->
+
+    <section class="countdown">
+
+        <h2>Counting Down to Christmas 🎄</h2>
+
+        <div id="timer">
+
+            <div>
+                <span id="days">00</span>
+                <small>Days</small>
+            </div>
+
+            <div>
+                <span id="hours">00</span>
+                <small>Hours</small>
+            </div>
+
+            <div>
+                <span id="minutes">00</span>
+                <small>Minutes</small>
+            </div>
+
+            <div>
+                <span id="seconds">00</span>
+                <small>Seconds</small>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PUBLIC CHRISTMAS WALL -->
+
+    <section id="wall" class="wall">
+
+        <span class="section-tag">WORDS FROM THE HEART</span>
+
+        <h2>The Christmas Wall 🎄</h2>
+
+        <p>
+            A collection of beautiful Christmas wishes
+            shared by our visitors.
+        </p>
+
+        <div id="publicMessages">
+
+            <p class="empty-message">
+                Waiting for beautiful messages... ❤️
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>The Christmas Corner ❤️</h2>
+
+        <p>A little place for your words.</p>
+
+        <p>Made with love, laughter and Christmas magic.</p>
+
+        <p>© 2026 THE CHRISTMAS CORNER</p>
+
+    </footer>
+
+<section id="stellmoora">
+    <div class="chat-header">
+        <h2>✨ Meet Stellmoora</h2>
+        <p>Your little Christmas companion 🎄</p>
+    </div>
+
+    <div id="chatMessages">
+        <div class="bot-message">
+            Hi! I'm Stellmoora. Welcome to The Christmas Corner! ❤️
+            How can I make your Christmas more magical?
+        </div>
+    </div>
+
+    <form id="chatForm">
+        <input
+            type="text"
+            id="chatInput"
+            placeholder="Talk to Stellmoora..."
+            required
+        >
+        <button type="submit">Send ✨</button>
+    </form>
+</section>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+
+// OPEN MAILBOX
+// FIREBASE CONFIGURATION
+const firebaseConfig = {
+    apiKey: "AIzaSyCv6_oz2u31JvvmfbGy3DRdr71uafqRDDo",
+    authDomain: "christmas-corner.firebaseapp.com",
+    projectId: "christmas-corner",
+    storageBucket: "christmas-corner.firebasestorage.app",
+    messagingSenderId: "753188602937",
+    appId: "1:753188602937:web:0f064ff102d1c8d5eef9e8"
+};
+
+// CONNECT TO FIREBASE
+firebase.initializeApp(firebaseConfig);
+
+const db = firebase.firestore();
+// INITIALIZE EMAILJS
+emailjs.init({
+    publicKey: "Cj0E-4VWRQVkKCJeK"
+});
+// DISPLAY APPROVED CHRISTMAS MESSAGES
+const publicMessages = document.getElementById("publicMessages");
+
+db.collection("approvedMessages").onSnapshot(function(snapshot) {
+
+    publicMessages.innerHTML = "";
+
+    if (snapshot.empty) {
+        publicMessages.innerHTML =
+            '<p class="empty-message">Waiting for beautiful messages... ❤️</p>';
+        return;
+    }
+
+    snapshot.forEach(function(doc) {
+
+        const data = doc.data();
+
+        const card = document.createElement("div");
+        card.className = "message-card";
+
+        const visitorName = document.createElement("h3");
+        visitorName.textContent = data.name || "Anonymous";
+
+        const visitorMessage = document.createElement("p");
+        visitorMessage.textContent = data.message || "";
+
+        card.appendChild(visitorName);
+        card.appendChild(visitorMessage);
+
+        publicMessages.appendChild(card);
+
+    });
+
+}, function(error) {
+    console.error("Christmas Wall Error:", error);
+});
+document.getElementById("mailboxButton").addEventListener("click", function() {
+    const form = document.getElementById("mailFormContainer");
+
+    form.style.display = "block";
+
+    form.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+});
+
+
+// INITIALIZE EMAILJS
+emailjs.init({
+    publicKey: "Cj0E-4VWRQVkKCJeK"
+});
+
+
+// SEND MESSAGE
+document.getElementById("messageForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const confirmation = document.getElementById("confirmation");
+
+    const name = document.getElementById("visitorName").value.trim() || "Anonymous";
+    const message = document.getElementById("visitorMessage").value.trim();
+    const email = document.getElementById("visitorEmail").value.trim();
+    const messageType = document.getElementById("messageType").value;
+
+    if (name.length > 50 || message.length > 500 || message.length === 0) {
+        confirmation.textContent = "Please check your name and message length.";
+        return;
+    }
+
+    const templateParams = {
+        name: name,
+        message: message,
+        message_type: messageType
+    };
+
+    confirmation.textContent = "Sending your Christmas message... 🎄";
+
+    try {
+
+        // SAVE PUBLIC MESSAGES FOR APPROVAL
+        if (messageType === "public") {
+
+            await db.collection("pendingMessages").add({
+                name: name,
+                message: message,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                status: "pending"
+            });
+            await db.collection("pendingMessages").add({
+    name: name,
+    message: message,
+    email: email,
+    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+    status: "pending"
+});
+
+        }
+
+        // SEND EMAIL NOTIFICATION
+        try {
+
+            await emailjs.send(
+                "service_y1qfs9h",
+                "template_7q951zk",
+                templateParams
+            );
+
+        } catch (emailError) {
+
+            console.error("EmailJS Error:", emailError);
+
+            if (messageType === "public") {
+                confirmation.textContent = "Your message is saved for review, but the email notification failed.";
+                document.getElementById("messageForm").reset();
+            } else {
+                confirmation.textContent = "Message not sent. Please try again.";
+            }
+
+            return;
+        }
+
+        if (messageType === "public") {
+            confirmation.textContent = "Your message has been submitted for approval! ❤️";
+        } else {
+            confirmation.textContent = "Your private message has been sent successfully! ❤️";
+        }
+
+        document.getElementById("messageForm").reset();
+
+    } catch (error) {
+
+        console.error("Firebase Error:", error);
+
+        confirmation.textContent = "Something went wrong. Please try again.";
+
+    }
+
+});
+</script>
+</body>
+</html>

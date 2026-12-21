@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas Corner | Admin</title>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+    </script>
+
+    <style>
+      * {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px 20px;
+    font-family: 'Poppins', Arial, sans-serif;
+    background: linear-gradient(135deg, #160d0d, #321313, #10251a);
+    color: #fff;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    color: #e8c98a;
+    font-family: Georgia, serif;
+    font-size: 36px;
+    margin-bottom: 35px;
+}
+
+.box, .message-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(232,201,138,0.3);
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+h2 {
+    color: #e8c98a;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #c9a96e;
+    outline: none;
+}
+
+button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 6px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    opacity: 0.85;
+}
+
+.login-btn, .approve {
+    background: #247a45;
+    color: white;
+}
+
+.reject, .logout {
+    background: #a51d2d;
+    color: white;
+}
+
+#dashboard {
+    display: none;
+}
+
+#status {
+    text-align: center;
+    color: #e8c98a;
+    margin: 20px;
+}
+
+.message-card h3 {
+    color: #e8c98a;
+    text-transform: capitalize;
+}
+
+.message-card p {
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    color: #f5eeee;
+}
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎄 Christmas Corner Admin</h1>
+
+    <div id="loginBox" class="box">
+        <h2>Admin Login</h2>
+
+        <input id="email" type="email" placeholder="Your email address">
+
+        <input id="password" type="password" placeholder="Your password">
+
+        <button class="login-btn" id="loginButton">Login</button>
+    </div>
+
+    <div id="dashboard">
+
+        <div class="box">
+            <h2>Pending Messages ❤️</h2>
+            <p>Review messages before allowing them onto the Christmas Wall.</p>
+            <button class="logout" id="logoutButton">Log out</button>
+        </div>
+
+        <div id="messagesList"></div>
+
+    </div>
+
+    <p id="status"></p>
+
+</div>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyCv6_oz2u31JvvmfbGy3DRdr71uafqRDDo",
+        authDomain: "christmas-corner.firebaseapp.com",
+        projectId: "christmas-corner",
+        storageBucket: "christmas-corner.firebasestorage.app",
+        messagingSenderId: "753188602937",
+        appId: "1:753188602937:web:0f064ff102d1c8d5eef9e8"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    // REPLACE THIS WITH YOUR ADMIN UID
+    const ADMIN_UID = "v3C5DqcmoGTYNgZ2fYZMwtpYnL83";
+
+    const loginBox = document.getElementById("loginBox");
+    const dashboard = document.getElementById("dashboard");
+    const status = document.getElementById("status");
+    const messagesList = document.getElementById("messagesList");
+
+    document.getElementById("loginButton").addEventListener("click", async function() {
+
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        try {
+            await auth.signInWithEmailAndPassword(email, password);
+        } catch (error) {
+            status.textContent = "Login failed. Check your details.";
+        }
+
+    });
+
+    auth.onAuthStateChanged(function(user) {
+
+        if (user && user.uid === ADMIN_UID) {
+
+            loginBox.style.display = "none";
+            dashboard.style.display = "block";
+
+            loadMessages();
+
+        } else {
+
+            dashboard.style.display = "none";
+            loginBox.style.display = "block";
+
+            if (user) {
+                auth.signOut();
+                status.textContent = "You are not authorised to access this dashboard.";
+            }
+
+        }
+
+    });
+
+    function loadMessages() {
+
+        db.collection("pendingMessages")
+            .orderBy("createdAt", "desc")
+            .onSnapshot(function(snapshot) {
+
+                messagesList.innerHTML = "";
+
+                if (snapshot.empty) {
+                    messagesList.innerHTML = "<p>No pending messages right now. ❤️</p>";
+                    return;
+                }
+
+                snapshot.forEach(function(doc) {
+
+                    const data = doc.data();
+
+                    const card = document.createElement("div");
+                    card.className = "message-card";
+
+                    const name = document.createElement("h3");
+                    name.textContent = data.name || "Anonymous";
+
+                    const message = document.createElement("p");
+                    message.textContent = data.message || "";
+
+                    const approve = document.createElement("button");
+                    approve.className = "approve";
+                    approve.textContent = "Approve";
+
+                    approve.addEventListener("click", function() {
+                        approveMessage(doc.id, data);
+                    });
+
+                    const reject = document.createElement("button");
+                    reject.className = "reject";
+                    reject.textContent = "Reject";
+
+                    reject.addEventListener("click", function() {
+                        rejectMessage(doc.id);
+                    });
+
+                    card.appendChild(name);
+                    card.appendChild(message);
+                    card.appendChild(approve);
+                    card.appendChild(reject);
+
+                    messagesList.appendChild(card);
+
+                });
+
+            }, function(error) {
+                status.textContent = "Could not load messages. Please check your connection.";
+            });
+
+    }
+
+    async function approveMessage(id, data) {
+
+    try {
+
+        const batch = db.batch();
+
+        const approvedRef = db.collection("approvedMessages").doc(id);
+        const pendingRef = db.collection("pendingMessages").doc(id);
+
+        batch.set(approvedRef, {
+            name: data.name || "Anonymous",
+            message: data.message,
+            createdAt: data.createdAt,
+            status: "approved"
+        });
+
+        batch.delete(pendingRef);
+
+        await batch.commit();
+
+        // SEND APPROVAL EMAIL TO VISITOR
+        if (data.email && data.email.trim() !== "") {
+
+            try {
+
+                await emailjs.send(
+                    "service_y1qfs9h",
+                    "template_b7ilq2r",
+                    {
+                        to_email: data.email,
+                        name: data.name || "Anonymous",
+                        msg: data.message
+                    }
+                );
+
+                status.textContent = "Message approved and visitor notified! ❤️";
+
+            } catch (emailError) {
+
+                console.error("Approval Email Error:", emailError);
+
+                status.textContent = "Message approved, but the email notification failed.";
+
+            }
+
+        } else {
+
+            status.textContent = "Message approved! No visitor email was provided.";
+
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+        status.textContent = "Approval failed. Please try again.";
+
+    }
+
+}
+
+    async function rejectMessage(id) {
+
+        try {
+
+            await db.collection("pendingMessages").doc(id).delete();
+
+            status.textContent = "Message rejected.";
+
+        } catch (error) {
+            console.error(error);
+            status.textContent = "Could not reject message.";
+        }
+
+    }
+
+    document.getElementById("logoutButton").addEventListener("click", function() {
+        auth.signOut();
+    });
+
+</script>
+
+</body>
+</html>
