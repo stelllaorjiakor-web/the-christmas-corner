@@ -319,47 +319,47 @@
         });
 
 
-        // DISPLAY APPROVED CHRISTMAS MESSAGES
+       // ==================================
+// DISPLAY APPROVED CHRISTMAS MESSAGES
+// ==================================
 
-        const publicMessages = document.getElementById("publicMessages");
+window.publicMessages = document.getElementById("publicMessages");
 
-        db.collection("approvedMessages").onSnapshot(function(snapshot) {
+db.collection("approvedMessages").onSnapshot(function(snapshot) {
 
-            publicMessages.innerHTML = "";
+    window.publicMessages.innerHTML = "";
 
-            if (snapshot.empty) {
+    if (snapshot.empty) {
 
-                publicMessages.innerHTML =
-                    '<p class="empty-message">Waiting for beautiful messages... ❤️</p>';
+        window.publicMessages.innerHTML =
+            '<p class="empty-message">Waiting for beautiful messages... ❤️</p>';
 
-                return;
-            }
+        return;
+    }
 
-            snapshot.forEach(function(doc) {
+    snapshot.forEach(function(doc) {
 
-                const data = doc.data();
+        const data = doc.data();
 
-                const card = document.createElement("div");
-                card.className = "message-card";
+        const messageCard = document.createElement("div");
+        messageCard.className = "public-message";
 
-                const visitorName = document.createElement("h3");
-                visitorName.textContent = data.name || "Anonymous";
+        const name = document.createElement("h4");
+        name.textContent = data.name || "Anonymous";
 
-                const visitorMessage = document.createElement("p");
-                visitorMessage.textContent = data.message || "";
+        const message = document.createElement("p");
+        message.textContent = data.message || "";
 
-                card.appendChild(visitorName);
-                card.appendChild(visitorMessage);
+        messageCard.appendChild(name);
+        messageCard.appendChild(message);
 
-                publicMessages.appendChild(card);
+        window.publicMessages.appendChild(messageCard);
 
-            });
+    });
 
-        }, function(error) {
-
-            console.error("Christmas Wall Error:", error);
-
-        });
+}, function(error) {
+    console.error("Could not load Christmas messages:", error);
+});
 
 
         // OPEN MAILBOX
@@ -585,8 +585,7 @@
         });
 
     </script>
-    <script src="script.js"></script>
+    <script defer src="script.js"></script>
 
 </body>
 </html>
-    
